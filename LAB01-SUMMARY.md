@@ -7,11 +7,11 @@ How to fill this in
 - "What happened and why" must be in your own words: 2–5 sentences that explain, not describe.
 -->
 
-- **Name:** TODO
-- **ID:** TODO
-- **Repository:** TODO  <!-- e.g. https://github.com/<user>/cce5051-lab01-<id> -->
-- **Final commit:** TODO  <!-- `git log -1 --format=%H` of your last commit -->
-- **Git version:** TODO  <!-- `git --version` on the lab machine -->
+- **Name:** AMODA HEGDE
+- **ID:** 261100670004
+- **Repository:** https://github.com/itsahegde/cce5051-lab01-26110067004  <!-- e.g. https://github.com/<user>/cce5051-lab01-<id> -->
+- **Final commit:**   <!-- `git log -1 --format=%H` of your last commit -->
+- **Git version:** 2.56.0  <!-- `git --version` on the lab machine -->
 
 ---
 
@@ -20,33 +20,85 @@ How to fill this in
 **Conflicted `team.md` (with diff3 markers):**
 
 ```text
-TODO
+*   45b2cc5 (HEAD -> main) Merge branch 'feature/lead'
+|\  
+| * 5204c72 (feature/lead) Set lead to Asha
+* | cc3c35f Set lead to Ravi
+|/  
+* 4428fa6 Add team file
+
+# Team
+
+<<<<<<< HEAD
+Lead: Ravi
+||||||| 4428fa6
+Lead: TBD
+=======
+Lead: Asha
+>>>>>>> feature/lead
+Repo: cce5051
+
+
 ```
 
-**What base / ours / theirs represented here:** TODO
+**What base / ours / theirs represented here:** Base represents the branch with team.md containing Lead: TBD, ours represent the branch with team.md containing Lead: Ravi and theirs is the branch feature/main with team.md containing Lead: Asha
 
-**What `git merge --abort` restored and why it was safe:** TODO
+**What `git merge --abort` restored and why it was safe:** git merge --abort restored the state back to when the merge wasnt done, and the team.md did not contain the markers representing the merge conflict.
 
 ## Exercise 2 · Multi-file conflicts
 
 **The `inventory.py` conflict as Git showed it:**
 
 ```text
-TODO
+diff --cc inventory.py
+index 56aa156,f96ea2e..0000000
+--- a/inventory.py
++++ b/inventory.py
+@@@ -5,7 -5,7 +5,18 @@@ def line_total(price, qty)
+      return price * qty
+  
+  
+++<<<<<<< HEAD
+ +def total_value(items, discount_pct=0):
+ +    """Return the total value of (price, qty) items after a percentage discount."""
+ +    subtotal = sum(line_total(p, q) for p, q in items)
+ +    return round(subtotal * (100 - discount_pct) / 100, 2)
+++||||||| 4920ff2
+++def total_value(items):
+++    """Return the total value of (price, qty) items."""
+++    return sum(line_total(p, q) for p, q in items)
+++=======
++ def total_value(items, tax_pct=0):
++     """Return the total value of (price, qty) items including sales tax."""
++     subtotal = sum(line_total(p, q) for p, q in items)
++     return round(subtotal * (100 + tax_pct) / 100, 2)
+++>>>>>>> feature/tax
+
 ```
 
 **My final `total_value`:**
 
 ```python
-TODO
+def total_value(items, discount_pct=0, tax_pct=0):
+    """Return the total value of (price, qty) items after a percentage discount and then tax."""
+    subtotal = sum(line_total(p, q) for p, q in items)
+    after_disc = subtotal * (100 - discount_pct) / 100
+    return round(after_disc * (100 + tax_pct)/100, 2)
+
 ```
 
-**Why side-picking would have been wrong for `config.ini`:** TODO
+**Why side-picking would have been wrong for `config.ini`:** Config.ini has content from 2 different teams with content different. Choosing one side would discard content from other side.
 
 **`git lg` after the merge and `./scripts/check.sh ex02`:**
 
 ```text
-TODO
+   e02ead3 (HEAD -> main) Merge branch 'feature/tax'
+|\  
+| * a1b1c94 (feature/tax) Add sales tax support
+* | 7991d1f Add percentage discount support
+|/  
+* 4920ff2 Initial inventory module
+
 ```
 
 ## Exercise 3 · Rebase with repeated conflicts
